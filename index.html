@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f14" />
+  <title>Live Photo Studio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1><span class="dot"></span> Live Photo</h1>
+      <button id="installBtn" class="btn-small hidden">تثبيت التطبيق</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="upload">من صورة</button>
+      <button class="tab" data-tab="camera">كاميرا مباشرة</button>
+    </nav>
+
+    <!-- قسم تحويل صورة جاهزة -->
+    <section id="upload-tab" class="panel active">
+      <label class="upload-box" id="uploadBox">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <span>اضغط لاختيار صورة من الموبايل</span>
+      </label>
+
+      <div id="previewArea" class="preview-area hidden">
+        <div class="live-frame" id="liveFrame">
+          <span class="live-badge">◎ LIVE</span>
+          <canvas id="canvas"></canvas>
+          <p class="hint">اضغط مطولاً للتجربة</p>
+        </div>
+
+        <div class="effects">
+          <button class="chip active" data-effect="zoomIn">زووم للداخل</button>
+          <button class="chip" data-effect="zoomOut">زووم للخارج</button>
+          <button class="chip" data-effect="pan">حركة جانبية</button>
+          <button class="chip" data-effect="breath">نبض خفيف</button>
+        </div>
+
+        <div class="actions">
+          <button id="exportBtn" class="btn-primary">حفظ كـ Live Photo</button>
+          <button id="resetImgBtn" class="btn-secondary">صورة تانية</button>
+        </div>
+        <p id="statusText" class="status"></p>
+      </div>
+    </section>
+
+    <!-- قسم الكاميرا -->
+    <section id="camera-tab" class="panel">
+      <div class="camera-box">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <video id="recordedPreview" class="hidden" loop playsinline muted></video>
+        <span class="live-badge hidden" id="recBadge">● REC</span>
+      </div>
+
+      <div class="actions">
+        <button id="captureBtn" class="btn-primary">تصوير Live (3 ثوانٍ)</button>
+        <button id="flipBtn" class="btn-secondary">تبديل الكاميرا</button>
+      </div>
+
+      <div id="camResultActions" class="actions hidden">
+        <button id="saveCamBtn" class="btn-primary">حفظ الفيديو</button>
+        <button id="retakeBtn" class="btn-secondary">تصوير تاني</button>
+      </div>
+      <p id="camStatus" class="status"></p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
